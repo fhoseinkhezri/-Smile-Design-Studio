@@ -1,0 +1,7 @@
+{
+  "name": "Smile Right Dental",
+  "description": "An app that uses AI to perfect your smile.",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}
