@@ -1,5 +1,7 @@
 # Smile Design Studio (Python / Gradio)
 
+[![Tests](https://github.com/fhoseinkhezri/-Smile-Design-Studio/actions/workflows/tests.yml/badge.svg)](https://github.com/fhoseinkhezri/-Smile-Design-Studio/actions/workflows/tests.yml)
+
 A visual consultation tool for dental professionals. Capture or upload a photo of a
 smile, choose the procedures to simulate (orthodontic alignment and/or veneers), and
 compare the original and simulated result with a before/after slider.
@@ -29,7 +31,7 @@ the Git history (upstream commit `1e923cc`).
 
 ## Requirements
 
-- Python 3.10 or newer
+- Python 3.11 or newer
 - An API key for at least one provider:
   - Gemini: [Google AI Studio](https://aistudio.google.com/apikey)
   - OpenAI: [platform.openai.com](https://platform.openai.com/api-keys) (GPT Image models may require organization verification)
@@ -96,7 +98,9 @@ pytest
 ```
 
 The test suite uses only synthetic, programmatically drawn images and stubbed provider
-clients, so it needs no API keys or network access. It covers prompt parity with the
+clients and blocks outbound network connections, so it needs no API keys and cannot
+make paid API calls. The same suite runs in GitHub Actions on every push and pull
+request (`.github/workflows/tests.yml`). It covers prompt parity with the
 upstream code, key handling and redaction, image normalization, both provider adapters
 and the end-to-end workflow.
 

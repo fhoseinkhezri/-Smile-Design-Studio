@@ -116,3 +116,9 @@ def test_real_clients_construct_without_network():
 def test_unknown_provider():
     with pytest.raises(ValueError):
         get_provider("other", SecretKey("k"))
+
+
+def test_network_is_blocked(request_):
+    """A real SDK call must fail fast instead of reaching the provider."""
+    with pytest.raises(ProviderError):
+        get_provider("openai", SecretKey("sk-test")).edit(request_)

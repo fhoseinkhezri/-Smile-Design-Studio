@@ -5,6 +5,7 @@
 from __future__ import annotations
 
 import io
+import socket
 
 import pytest
 from PIL import Image, ImageDraw
@@ -45,3 +46,19 @@ def clean_env(monkeypatch):
     for var in ("GEMINI_API_KEY", "OPENAI_API_KEY", "SDS_GEMINI_MODEL", "SDS_OPENAI_MODEL",
                 "SDS_ALLOW_UI_KEYS", "SDS_DEFAULT_PROVIDER", "SDS_AUTH_USERNAME", "SDS_AUTH_PASSWORD"):
         monkeypatch.delenv(var, raising=False)
+
+
+@pytest.fixture(autouse=True)
+def block_network(monkeypatch):
+    """Fail any test that tries to reach a remote host (for example a paid API)."""
+    for var in ("HTTPS_PROXY", "HTTP_PROXY", "ALL_PROXY", "https_proxy", "http_proxy", "all_proxy"):
+        monkeypatch.delenv(var, raising=False)
+    real_connect = socket.socket.connect
+
+    def guarded(sock, address):
+        host = address[0] if isinstance(address, tuple) else address
+        if host not in ("127.0.0.1", "::1", "localhost"):
+            raise RuntimeError(f"Network access is disabled in tests (attempted {host!r})")
+        return real_connect(sock, address)
+
+    monkeypatch.setattr(socket.socket, "connect", guarded)

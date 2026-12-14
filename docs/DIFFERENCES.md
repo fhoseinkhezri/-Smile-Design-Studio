@@ -21,7 +21,7 @@ commit `1e923cc`, which is part of this repository's history.
 
 | Area | Change | Reason |
 |---|---|---|
-| Stack | React 19 + Vite → Python 3.10+ + Gradio 6 | Requested port |
+| Stack | React 19 + Vite → Python 3.11+ + Gradio 6 | Requested port |
 | Gemini model | `gemini-2.5-flash-image-preview` → `gemini-3.1-flash-image` (configurable) | The preview model was shut down on January 15, 2026 |
 | API key handling | Key injected into the browser bundle at build time (`process.env.API_KEY` via Vite `define`) | Keys stay on the server; see README |
 | Image MIME type | Uploaded JPEGs were sent labeled as `image/png` | Images are decoded and re-encoded as PNG |
