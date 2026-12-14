@@ -1,6 +1,6 @@
 # Smile Design Studio (Python / Gradio)
 
-[![Tests](https://github.com/fhoseinkhezri/-Smile-Design-Studio/actions/workflows/tests.yml/badge.svg)](https://github.com/fhoseinkhezri/-Smile-Design-Studio/actions/workflows/tests.yml)
+[![Tests](https://github.com/fhoseinkhezri/Smile-Design-Studio-Python/actions/workflows/tests.yml/badge.svg)](https://github.com/fhoseinkhezri/Smile-Design-Studio-Python/actions/workflows/tests.yml)
 
 A visual consultation tool for dental professionals. Capture or upload a photo of a
 smile, choose the procedures to simulate (orthodontic alignment and/or veneers), and
@@ -39,8 +39,8 @@ the Git history (upstream commit `1e923cc`).
 ## Installation
 
 ```bash
-git clone https://github.com/fhoseinkhezri/-Smile-Design-Studio.git
-cd -- -Smile-Design-Studio
+git clone https://github.com/fhoseinkhezri/Smile-Design-Studio-Python.git
+cd Smile-Design-Studio-Python
 python -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
 pip install -r requirements.txt    # or: pip install -e .
