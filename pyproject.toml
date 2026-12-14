@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "smile-design-studio"
+version = "1.0.0"
+description = "Visual smile-design consultation tool with selectable Gemini or OpenAI image editing"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+requires-python = ">=3.11"
+authors = [{ name = "Farzaneh Hoseinkhezri" }]
+dependencies = [
+  "gradio>=6.0,<7",
+  "google-genai>=1.0",
+  "openai>=2.0",
+  "pillow>=11.0",
+  "python-dotenv>=1.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+smile-design-studio = "smile_design_studio.app:main"
+
+[project.urls]
+Upstream = "https://github.com/manfye/-Smile-Design-Studio"
+
+[tool.setuptools.packages.find]
+include = ["smile_design_studio*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
