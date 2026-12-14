@@ -5,7 +5,7 @@ This product is a derivative work of "Smile Design Studio" by manfye
 (https://github.com/manfye/-Smile-Design-Studio), whose source files are
 marked "SPDX-License-Identifier: Apache-2.0". The original TypeScript/React
 implementation is retained unmodified in legacy/web/ and in the Git history
-(tag: upstream-typescript-final).
+(upstream commit 1e923cc).
 
 Changes from the original are summarized in docs/DIFFERENCES.md.
 

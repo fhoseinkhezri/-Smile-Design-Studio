@@ -8,7 +8,7 @@ This repository is a Python port of [Smile Design Studio](https://github.com/man
 by **manfye**. It keeps the original workflow and Google Gemini integration and adds
 OpenAI's image-editing API as a selectable alternative provider. The original
 TypeScript/React implementation is kept unmodified in [`legacy/web/`](legacy/web/) and in
-the Git history (tag `upstream-typescript-final`).
+the Git history (upstream commit `1e923cc`).
 
 > **Clinical use notice.** Simulations are illustrative only and are not a treatment
 > plan or a guarantee of outcome. Photos are sent to the selected third-party AI

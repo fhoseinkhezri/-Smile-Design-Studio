@@ -1,7 +1,7 @@
 # Differences from upstream
 
 Upstream: [manfye/-Smile-Design-Studio](https://github.com/manfye/-Smile-Design-Studio),
-commit `1e923cc` (tagged `upstream-typescript-final` in this repository).
+commit `1e923cc`, which is part of this repository's history.
 
 ## Preserved
 
